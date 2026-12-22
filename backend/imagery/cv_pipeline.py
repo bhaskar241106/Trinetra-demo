@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -9,7 +10,11 @@ import numpy as np
 
 from backend.geospatial.raghu_geo import DATA_DIR, EAST, NORTH, SOUTH, WEST
 
-ARTIFACTS_DIR = Path(__file__).resolve().parent.parent / "generated_imagery"
+ARTIFACTS_DIR = (
+    Path("/tmp/trinetra_imagery")
+    if os.environ.get("VERCEL")
+    else Path(__file__).resolve().parent.parent / "generated_imagery"
+)
 ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
 
 IMG_W, IMG_H = 1024, 840

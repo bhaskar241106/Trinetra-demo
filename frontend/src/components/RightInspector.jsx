@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AlertTriangle, CheckCircle2, PlusCircle, RefreshCw, ShieldAlert, X } from 'lucide-react';
-import { exportUrl, resetPoliceReports, submitPoliceReport } from '../services/api';
+import { downloadExportFallback, exportUrl, resetPoliceReports, submitPoliceReport } from '../services/api';
 import { ACQ_NODES } from '../three/scenes/DataAcquisition3D';
 import { PIPELINE_STAGES } from '../three/scenes/Pipeline3D';
 import { TECH_STACK } from '../three/scenes/TechLogos3D';
@@ -172,9 +172,32 @@ export default function RightInspector({
           </form>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 5 }}>
-            <a className="btn btn--sm" style={{ textDecoration: 'none' }} href={exportUrl('csv', scenarioId, earthquakeActive)} download>CSV</a>
-            <a className="btn btn--sm" style={{ textDecoration: 'none' }} href={exportUrl('geojson', scenarioId, earthquakeActive)} download>GeoJSON</a>
-            <a className="btn btn--sm" style={{ textDecoration: 'none' }} href={exportUrl('pdf', scenarioId, earthquakeActive)} download>PDF</a>
+            {['csv', 'geojson', 'pdf'].map((fmt) => (
+              <button
+                key={fmt}
+                type="button"
+                className="btn btn--sm"
+                onClick={async () => {
+                  const url = exportUrl(fmt, scenarioId, earthquakeActive);
+                  try {
+                    const r = await fetch(url);
+                    if (r.ok) {
+                      const blob = await r.blob();
+                      const bUrl = URL.createObjectURL(blob);
+                      const a = document.createElement('a');
+                      a.href = bUrl;
+                      a.download = `TRINETRA_Raghu_${scenarioId}.${fmt}`;
+                      a.click();
+                      URL.revokeObjectURL(bUrl);
+                      return;
+                    }
+                  } catch (_) {}
+                  downloadExportFallback(fmt, pipeline, scenarioId);
+                }}
+              >
+                {fmt === 'geojson' ? 'GeoJSON' : fmt.toUpperCase()}
+              </button>
+            ))}
             <button className="btn btn--sm" onClick={onExportGLB}>GLB</button>
           </div>
         </>

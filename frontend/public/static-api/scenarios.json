@@ -1,0 +1,1 @@
+[{"scenario_id": "raghu_eq_mw64", "title": "Raghu Engineering College \u2014 Mw 6.4 Seismic Structural Dismantling", "magnitude_mw": 6.4, "has_ground_truth": true}, {"scenario_id": "raghu_eq_aftershock", "title": "Raghu Campus \u2014 Mw 5.2 Aftershock Assessment (No Reference Labels)", "magnitude_mw": 5.2, "has_ground_truth": false}]
