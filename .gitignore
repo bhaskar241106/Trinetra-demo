@@ -1,0 +1,19 @@
+# Dependencies & Virtual Environments
+node_modules/
+frontend/node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Build & Generated Runtime Artifacts
+frontend/dist/
+backend/generated_imagery/
+
+# Environment & OS
+.env
+.env.local
+.DS_Store
+Thumbs.db
